@@ -201,6 +201,10 @@ impl MinecraftConnection {
             .and(self.follow_target.as_deref())
     }
 
+    pub fn pvp_target(&self) -> Option<&str> {
+        self.pvp_target.as_deref()
+    }
+
     pub fn start_following(
         &mut self,
         target: &str,

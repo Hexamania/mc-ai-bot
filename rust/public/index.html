@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mc-ai-bot Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js" integrity="sha384-6Q7+Z4v/+2Z26v9bJzYgj7hJ6PqQz0ZxVQ1U6J6gTkXlR6MmNw2U1nUJx0z5jXp" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>mc-ai-bot</h1>
+            <div class="status-indicator" id="statusIndicator">Disconnected</div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-btn" onclick="showSection('players')">Players</button>
+            <button class="nav-btn" onclick="showSection('commands')">Commands</button>
+            <button class="nav-btn" onclick="showSection('features')">Features</button>
+            <button class="nav-btn" onclick="showSection('chat')">Chat</button>
+            <button class="nav-btn" onclick="showSection('memory')">Memory</button>
+        </nav>
+
+        <main>
+            <!-- Overview -->
+            <section id="overview" class="section active">
+                <div class="card">
+                    <h3>Bot Status</h3>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="label">State</span>
+                            <span class="value" id="stateValue">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Username</span>
+                            <span class="value" id="usernameValue">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Position</span>
+                            <span class="value" id="positionValue">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Health</span>
+                            <span class="value" id="healthValue">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Food</span>
+                            <span class="value" id="foodValue">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Uptime</span>
+                            <span class="value" id="uptimeValue">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <input type="text" id="quickCommand" placeholder="Enter command...">
+                        <button onclick="sendQuickCommand()">Send</button>
+                    </div>
+                    <div class="quick-actions">
+                        <button onclick="toggleFeature('roaming')">Toggle Roaming</button>
+                        <button onclick="toggleFeature('farming')">Toggle Farming</button>
+                        <button onclick="toggleFeature('mining')">Toggle Mining</button>
+                        <button onclick="toggleFeature('lumberjack')">Toggle Lumberjack</button>
+                        <button onclick="toggleFeature('killAura')">Toggle Kill Aura</button>
+                        <button onclick="toggleFeature('autoDefense')">Toggle Auto Defense</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Players -->
+            <section id="players" class="section">
+                <div class="card">
+                    <h3>Players</h3>
+                    <div id="playersList">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Commands -->
+            <section id="commands" class="section">
+                <div class="card">
+                    <h3>Available Commands</h3>
+                    <div id="commandsList">Loading...</div>
+                </div>
+                <div class="card">
+                    <h3>Execute Command</h3>
+                    <input type="text" id="execCommand" placeholder="Command (e.g. !ping)">
+                    <button onclick="executeCommand()">Execute</button>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="section">
+                <div class="card">
+                    <h3>Feature Toggles</h3>
+                    <div id="featuresList">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Chat -->
+            <section id="chat" class="section">
+                <div class="card">
+                    <h3>Chat</h3>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type a message...">
+                        <button onclick="sendChatMessage()">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Memory -->
+            <section id="memory" class="section">
+                <div class="card">
+                    <h3>Memory Facts</h3>
+                    <div id="memoryFacts">Loading...</div>
+                    <div class="memory-input">
+                        <input type="text" id="factKey" placeholder="Key">
+                        <input type="text" id="factValue" placeholder="Fact">
+                        <button onclick="addFact()">Add Fact</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Rules</h3>
+                    <div id="memoryRules">Loading...</div>
+                    <div class="memory-input">
+                        <input type="text" id="ruleInput" placeholder="Rule">
+                        <button onclick="addRule()">Add Rule</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="connection-status" id="connectionStatus">
+            <span class="dot"></span>
+            <span id="connectionText">Connecting...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

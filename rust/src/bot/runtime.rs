@@ -355,12 +355,20 @@ impl MinecraftRuntime {
         let features = crate::web::socket::events::FeatureStatePayload {
             roaming: movement_initialized,
             following: movement_initialized,
-            pvp_target: self.connection.as_ref().and_then(|c| c.pvp_target()).map(|s| s.to_owned()),
+            pvp_target: self
+                .connection
+                .as_ref()
+                .and_then(|c| c.pvp_target())
+                .map(|s| s.to_owned()),
             safe_mode: false, // TODO: Get from settings
             kill_aura: combat_initialized,
             auto_defense: combat_initialized,
             auto_armor: false, // TODO: Get from settings
-            stealth: self.connection.as_ref().map(|c| c.stealth_mode).unwrap_or(false),
+            stealth: self
+                .connection
+                .as_ref()
+                .map(|c| c.stealth_mode)
+                .unwrap_or(false),
             progression: automation_initialized,
             mining: automation_initialized,
             farming: automation_initialized,
